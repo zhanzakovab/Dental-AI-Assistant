@@ -1,0 +1,23 @@
+{
+  "filling": {
+    "cost": 150,
+    "duration": 30
+  },
+  "crown": {
+    "cost": 1200,
+    "duration": 90
+  },
+  "cleaning": {
+    "cost": 100,
+    "duration": 45
+  },
+  "root canal": {
+    "cost": 800,
+    "duration": 60
+  },
+  "extraction": {
+    "cost": 200,
+    "duration": 30
+  }
+}
+

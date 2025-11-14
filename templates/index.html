@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dental Treatment Planner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        <div class="bg-white rounded-lg shadow-md p-8">
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">Dental Treatment Planner</h1>
+            <p class="text-gray-600 mb-6">Enter patient notes to generate a structured treatment plan</p>
+            
+            {% if error %}
+            <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded mb-4">
+                {{ error }}
+            </div>
+            {% endif %}
+            
+            <form method="POST" action="/process" class="space-y-4">
+                <div>
+                    <label for="notes" class="block text-sm font-medium text-gray-700 mb-2">
+                        Treatment Notes
+                    </label>
+                    <textarea 
+                        id="notes" 
+                        name="notes" 
+                        rows="8" 
+                        class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                        placeholder="Example: Patient: John Doe. Tooth 14 filling, tooth 31 crown, tooth 22 cleaning."
+                        required
+                    ></textarea>
+                    <p class="mt-2 text-sm text-gray-500">
+                        Format: Patient: [Name]. Tooth [number] [procedure], ...
+                    </p>
+                </div>
+                
+                <button 
+                    type="submit" 
+                    class="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition"
+                >
+                    Generate Treatment Plan
+                </button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
+
