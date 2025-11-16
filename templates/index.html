@@ -9,8 +9,8 @@
 <body class="bg-gray-50 min-h-screen">
     <div class="container mx-auto px-4 py-8 max-w-4xl">
         <div class="bg-white rounded-lg shadow-md p-8">
-            <h1 class="text-3xl font-bold text-gray-800 mb-2">Dental Treatment Planner</h1>
-            <p class="text-gray-600 mb-6">Enter patient notes to generate a structured treatment plan</p>
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">AI-Powered Dental Treatment Planner</h1>
+            <p class="text-gray-600 mb-6">Enter patient notes in any format. Our AI will parse and structure the treatment plan automatically.</p>
             
             {% if error %}
             <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded mb-4">
@@ -28,11 +28,11 @@
                         name="notes" 
                         rows="8" 
                         class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                        placeholder="Example: Patient: John Doe. Tooth 14 filling, tooth 31 crown, tooth 22 cleaning."
+                        placeholder="Enter treatment notes in any format. Examples:&#10;&#10;Patient: John Doe. Tooth 14 needs a filling, tooth 31 requires a crown, and tooth 22 cleaning.&#10;&#10;Or:&#10;Mary Smith - root canal on tooth 19, extraction of tooth 32, and cleaning for teeth 8-12."
                         required
                     ></textarea>
                     <p class="mt-2 text-sm text-gray-500">
-                        Format: Patient: [Name]. Tooth [number] [procedure], ...
+                        💡 AI-powered parsing accepts natural language. No specific format required!
                     </p>
                 </div>
                 

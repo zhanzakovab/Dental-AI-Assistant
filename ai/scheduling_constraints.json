@@ -1,0 +1,33 @@
+{
+  "procedure_dependencies": {
+    "crown": {
+      "requires": ["root canal"],
+      "description": "Crown typically requires root canal to be completed first"
+    },
+    "bridge": {
+      "requires": ["extraction"],
+      "description": "Bridge requires extraction of affected teeth first"
+    }
+  },
+  "recovery_times": {
+    "extraction": {
+      "days": 14,
+      "description": "Wait 2 weeks after extraction before other procedures"
+    },
+    "root canal": {
+      "days": 7,
+      "description": "Wait 1 week after root canal before crown placement"
+    },
+    "implant": {
+      "days": 90,
+      "description": "Wait 3 months after implant placement"
+    }
+  },
+  "procedure_groups": {
+    "same_quadrant_preferred": true,
+    "description": "Prefer grouping procedures in the same quadrant for patient comfort"
+  },
+  "max_session_duration": 120,
+  "min_session_duration": 15
+}
+

@@ -3,6 +3,7 @@ from fastapi.responses import HTMLResponse
 from starlette.templating import Jinja2Templates
 from parser import parse_notes
 from scheduler import schedule_procedures
+from calendar_integration import create_calendar_events
 
 app = FastAPI()
 templates = Jinja2Templates(directory="templates")
@@ -12,7 +13,6 @@ session_data_store = {}
 
 @app.get("/", response_class=HTMLResponse)
 async def index(request: Request):
-    """Render the main input form."""
     return templates.TemplateResponse("index.html", {"request": request})
 
 @app.post("/process", response_class=HTMLResponse)
@@ -75,6 +75,42 @@ async def patient_view(request: Request):
         "total_cost": data["total_cost"],
         "total_duration": data["total_duration"]
     })
+
+@app.post("/add-to-calendar", response_class=HTMLResponse)
+async def add_to_calendar(request: Request):
+    """Add scheduled sessions to Google Calendar."""
+    data = session_data_store.get("current")
+    
+    if not data:
+        return templates.TemplateResponse("index.html", {
+            "request": request,
+            "error": "No treatment plan available. Please process notes first."
+        })
+    
+    try:
+        event_ids = create_calendar_events(
+            sessions=data["sessions"],
+            patient_name=data["patient_name"]
+        )
+        
+        return templates.TemplateResponse("results.html", {
+            "request": request,
+            "patient_name": data["patient_name"],
+            "sessions": data["sessions"],
+            "total_cost": data["total_cost"],
+            "total_duration": data["total_duration"],
+            "calendar_success": True,
+            "events_created": len(event_ids)
+        })
+    except Exception as e:
+        return templates.TemplateResponse("results.html", {
+            "request": request,
+            "patient_name": data["patient_name"],
+            "sessions": data["sessions"],
+            "total_cost": data["total_cost"],
+            "total_duration": data["total_duration"],
+            "calendar_error": str(e)
+        })
 
 if __name__ == "__main__":
     import uvicorn
